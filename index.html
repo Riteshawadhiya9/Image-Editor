@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+    <!-- HEIC to JPEG Converter -->
+    <script async src="https://unpkg.com/heic2any"></script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Left Section: Canvas and Buttons -->
+        <div class="left-section">
+            <!-- Buttons Group -->
+            <div class="button-controls">
+                <button id="uploadBtn" class="btn btn-upload">Choose image</button>
+                <button id="resetBtn" class="btn btn-reset">Reset</button>
+                <button id="undoBtn" class="btn btn-undo" disabled>↶ Undo</button>
+                <button id="redoBtn" class="btn btn-redo" disabled>↷ Redo</button>
+                <button id="downloadBtn" class="btn btn-download">Download image</button>
+                <input type="file" id="fileInput" accept="image/*,.heic,.heif" style="display: none;">
+            </div>
+
+            <!-- Image Canvas -->
+            <div class="canvas-wrapper">
+                <canvas id="canvas"></canvas>
+                <p id="placeholder" class="placeholder">Image</p>
+            </div>
+
+            <!-- File Details Panel -->
+            <div class="file-details-panel">
+                <h3>📄 File Details</h3>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">File Name:</span>
+                        <span class="detail-value" id="fileName">No file selected</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Extension:</span>
+                        <span class="detail-value" id="fileExtension" style="color: #4a9eff;">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">File Size:</span>
+                        <span class="detail-value" id="fileSize">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Dimensions:</span>
+                        <span class="detail-value" id="fileDimensions">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section: Tools Panel -->
+        <div class="right-section">
+            <!-- Filter Sliders -->
+            <div class="filters-group">
+                <div class="filter-item">
+                    <label for="brightnessSlider">Brightness</label>
+                    <input type="range" id="brightnessSlider" min="0" max="200" value="100" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="contrastSlider">Contrast</label>
+                    <input type="range" id="contrastSlider" min="0" max="200" value="100" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="exposureSlider">Exposure</label>
+                    <input type="range" id="exposureSlider" min="0" max="200" value="100" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="saturationSlider">Saturation</label>
+                    <input type="range" id="saturationSlider" min="0" max="200" value="100" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="hueSlider">Hue Rotate</label>
+                    <input type="range" id="hueSlider" min="0" max="360" value="0" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="blurSlider">Blur</label>
+                    <input type="range" id="blurSlider" min="0" max="20" value="0" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="grayscaleSlider">Grayscale</label>
+                    <input type="range" id="grayscaleSlider" min="0" max="100" value="0" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="sepiaSlider">Sepia</label>
+                    <input type="range" id="sepiaSlider" min="0" max="100" value="0" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="opacitySlider">Opacity</label>
+                    <input type="range" id="opacitySlider" min="0" max="100" value="100" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="invertSlider">Invert</label>
+                    <input type="range" id="invertSlider" min="0" max="100" value="0" class="slider">
+                </div>
+
+                <div class="filter-item">
+                    <label for="backdropBlurSlider">Background Blur</label>
+                    <input type="range" id="backdropBlurSlider" min="0" max="20" value="0" class="slider">
+                </div>
+            </div>
+
+            <!-- Preset Filters -->
+            <div class="presets-group">
+                <h3>✨ Preset Filters</h3>
+                <div class="presets-buttons">
+                    <button class="preset-btn" data-preset="original">Original</button>
+                    <button class="preset-btn" data-preset="vintage">Vintage</button>
+                    <button class="preset-btn" data-preset="cold">Cold</button>
+                    <button class="preset-btn" data-preset="warm">Warm</button>
+                    <button class="preset-btn" data-preset="dramatic">Dramatic</button>
+                    <button class="preset-btn" data-preset="dark">Dark</button>
+                    <button class="preset-btn" data-preset="sepia">Sepia</button>
+                    <button class="preset-btn" data-preset="noir">Noir</button>
+                    <button class="preset-btn" data-preset="retro">Retro</button>
+                    <button class="preset-btn" data-preset="neon">Neon</button>
+                    <button class="preset-btn" data-preset="nature">Nature</button>
+                    <button class="preset-btn" data-preset="sunset">Sunset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
